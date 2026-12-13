@@ -19,12 +19,13 @@ test('shows a message when location is blocked', () => {
 });
 
 test('shows the weather for a city', async () => {
-  mockFetch(true, { name: 'Oshawa', main: { temp: -3.4 }, weather: [{ description: 'light snow', icon: '13d' }] });
+  mockFetch(true, { name: 'Oshawa', sys: { country: 'CA' }, main: { temp: -3.4, feels_like: -9.6, humidity: 80 }, wind: { speed: 5 }, weather: [{ description: 'light snow', icon: '13d' }] });
   render(<App />);
-  fireEvent.change(screen.getByPlaceholderText(/city location/i), { target: { value: 'Oshawa' } });
-  fireEvent.click(screen.getByText(/get weather info/i));
+  fireEvent.change(screen.getByPlaceholderText(/search a city/i), { target: { value: 'Oshawa' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Search' }));
 
-  expect(await screen.findByText('Oshawa')).toBeInTheDocument();
+  expect(await screen.findByText('Oshawa, CA')).toBeInTheDocument();
+  expect(screen.getByText('18 km/h')).toBeInTheDocument();
   expect(screen.getByText('light snow')).toBeInTheDocument();
   expect(screen.getByAltText('light snow').src).toMatch(/^https:/);
   expect(global.fetch.mock.calls[0][0]).toContain('units=metric');
@@ -33,8 +34,8 @@ test('shows the weather for a city', async () => {
 test('shows an error for a city that does not exist', async () => {
   mockFetch(false, { message: 'city not found' });
   render(<App />);
-  fireEvent.change(screen.getByPlaceholderText(/city location/i), { target: { value: 'asdfgh' } });
-  fireEvent.click(screen.getByText(/get weather info/i));
+  fireEvent.change(screen.getByPlaceholderText(/search a city/i), { target: { value: 'asdfgh' } });
+  fireEvent.click(screen.getByRole('button', { name: 'Search' }));
 
   expect(await screen.findByText(/city not found/i)).toBeInTheDocument();
 });
