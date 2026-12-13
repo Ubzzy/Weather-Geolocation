@@ -3,7 +3,7 @@ import { GoogleMap, useLoadScript } from "@react-google-maps/api";
 import env from "react-dotenv";
 
 const mapContainerStyle = {
-  width: "100vh",
+  width: "100%",
   height: "400px"
 };
 
