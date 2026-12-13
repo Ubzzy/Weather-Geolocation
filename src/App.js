@@ -10,6 +10,7 @@ function App() {
   const [weather, setWeather] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
+  const [mapCenter, setMapCenter] = useState(null);
 
   async function fetchWeather(query) {
     setLoading(true);
@@ -35,6 +36,8 @@ function App() {
         country: data.sys.country,
         icon: 'https://openweathermap.org/img/wn/' + data.weather[0].icon + '@4x.png'
       });
+      // move the map to whatever place we just got weather for
+      setMapCenter({ lat: data.coord.lat, lng: data.coord.lon });
     } catch (e) {
       setWeather(null);
       setError('Could not reach the weather service. Check your connection and try again.');
@@ -125,8 +128,8 @@ function App() {
       </section>
 
       <section className="card map-card">
-        <h2>Your location</h2>
-        <Map />
+        <h2>Map</h2>
+        <Map center={mapCenter} />
       </section>
     </div>
   );
