@@ -1,5 +1,7 @@
 # Weather and Location App
 
+![Weather for Toronto with feels like, humidity and wind](screenshot.jpg)
+
 A small React app that shows the weather where you are, or for any city you type in, along with a Google Map of your current location.
 
 Live: https://ubaid-weather-location.netlify.app/
